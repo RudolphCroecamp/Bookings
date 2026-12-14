@@ -73,9 +73,10 @@ builder.Services
 
             IssuerSigningKey = new SymmetricSecurityKey(
                 Encoding.UTF8.GetBytes(
-                    builder.Configuration["Jwt:Key"]!
+                    builder.Configuration["Jwt:SecretKey"]
+                    ?? throw new InvalidOperationException("JWT secret key is missing.")
                 )
-            )
+)
         };
     });
 

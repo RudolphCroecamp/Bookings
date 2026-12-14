@@ -32,7 +32,7 @@ function Sidebar() {
     const mainMenu = [
         { label: 'Dashboard', path: '/dashboard', icon: 'bi-grid-1x2' },
         { label: 'Appointments', path: '/appointments', icon: 'bi-calendar-check' },
-        { label: 'Customers', path: '/dashboard', icon: 'bi-people' },
+        // { label: 'Customers', path: '/Customers', icon: 'bi-people' },
         { label: 'Reports', path: '/reports', icon: 'bi-bar-chart' }
     ];
 

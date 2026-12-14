@@ -24,7 +24,7 @@ function Businesses() {
     return (
         <div className="businesses-page">
 
-            <WhatsAppSignup
+            {/* <WhatsAppSignup
                 onSignupComplete={(signupData) => {
                     console.log("WhatsApp signup completed:", {
                         wabaId: signupData.wabaId,
@@ -36,7 +36,7 @@ function Businesses() {
                     // We will send signupData.code to our backend
                     // in the next step.
                 }}
-            />
+            /> */}
 
             {/* PAGE HEADER */}
             <div className="businesses-header">
