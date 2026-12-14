@@ -1,0 +1,264 @@
+
+/* =========================================================
+   BOOKLY — PUBLIC NAVBAR
+========================================================= */
+
+.bookly-navbar {
+    --navbar-ink: #20251f;
+    --navbar-muted: #858b80;
+    --navbar-lime: #c8f169;
+    --navbar-line: #e7e9e1;
+    --navbar-paper: #ffffff;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(255, 255, 255, 0.94);
+    border-bottom: 1px solid var(--navbar-line);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+}
+
+.bookly-navbar-container {
+    width: min(1240px, calc(100% - 48px));
+    min-height: 78px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+/* Brand */
+
+.bookly-navbar-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--navbar-ink);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.2px;
+    text-decoration: none;
+    flex-shrink: 0;
+}
+
+.bookly-navbar-brand:hover {
+    color: var(--navbar-ink);
+}
+
+.bookly-navbar-icon {
+    width: 38px;
+    height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: var(--navbar-lime);
+    color: var(--navbar-ink);
+    font-size: 19px;
+}
+
+/* Navigation links */
+
+.bookly-navbar-content {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+}
+
+.bookly-navbar-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 34px;
+    margin: 0 auto;
+}
+
+.bookly-nav-link {
+    position: relative;
+    padding: 10px 0;
+    color: var(--navbar-muted);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.bookly-nav-link:hover,
+.bookly-nav-link.active {
+    color: var(--navbar-ink);
+}
+
+.bookly-nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--navbar-lime);
+}
+
+/* Action buttons */
+
+.bookly-navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+
+.bookly-navbar-button {
+    min-height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 19px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.bookly-navbar-button:hover {
+    transform: translateY(-1px);
+}
+
+.bookly-navbar-button-secondary {
+    color: var(--navbar-ink);
+    background: transparent;
+    border-color: var(--navbar-line);
+}
+
+.bookly-navbar-button-secondary:hover {
+    color: var(--navbar-ink);
+    background: #f7f8f3;
+    border-color: #d9ddd1;
+}
+
+.bookly-navbar-button-primary {
+    color: var(--navbar-ink);
+    background: var(--navbar-lime);
+}
+
+.bookly-navbar-button-primary:hover {
+    color: var(--navbar-ink);
+    background: #b9e65d;
+}
+
+/* Mobile menu button */
+
+.bookly-navbar-toggle {
+    width: 42px;
+    height: 42px;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border: 1px solid var(--navbar-line);
+    border-radius: 8px;
+    background: #ffffff;
+    cursor: pointer;
+}
+
+.bookly-navbar-toggle span {
+    width: 18px;
+    height: 2px;
+    border-radius: 5px;
+    background: var(--navbar-ink);
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.bookly-navbar-toggle.is-open span:first-child {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.bookly-navbar-toggle.is-open span:nth-child(2) {
+    opacity: 0;
+}
+
+.bookly-navbar-toggle.is-open span:last-child {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .bookly-navbar-container {
+        min-height: 70px;
+        width: calc(100% - 36px);
+    }
+
+    .bookly-navbar-toggle {
+        display: flex;
+    }
+
+    .bookly-navbar-content {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 22px;
+        padding: 22px 24px 26px;
+        background: #ffffff;
+        border-bottom: 1px solid var(--navbar-line);
+        box-shadow: 0 15px 25px rgba(32, 37, 31, 0.06);
+    }
+
+    .bookly-navbar-content.is-open {
+        display: flex;
+    }
+
+    .bookly-navbar-links {
+        width: 100%;
+        align-items: stretch;
+        flex-direction: column;
+        gap: 5px;
+        margin: 0;
+    }
+
+    .bookly-nav-link {
+        padding: 12px 0;
+        border-bottom: 1px solid #f0f1eb;
+    }
+
+    .bookly-nav-link.active::after {
+        display: none;
+    }
+
+    .bookly-navbar-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .bookly-navbar-button {
+        width: 100%;
+        min-height: 46px;
+    }
+}
+
+@media (max-width: 480px) {
+    .bookly-navbar-container {
+        width: calc(100% - 28px);
+    }
+
+    .bookly-navbar-brand {
+        font-size: 23px;
+    }
+}

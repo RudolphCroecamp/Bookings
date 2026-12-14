@@ -1,0 +1,374 @@
+/* =========================================================
+   BOOKLY — APPOINTMENT CALENDAR
+========================================================= */
+
+.bookly-calendar {
+    --calendar-ink: #20251f;
+    --calendar-muted: #858b80;
+    --calendar-line: #e7e9e1;
+    --calendar-paper: #ffffff;
+    --calendar-lime: #c8f169;
+
+    background: var(--calendar-paper);
+    border: 1px solid var(--calendar-line);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Toolbar */
+
+.calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding: 18px 20px;
+    border-bottom: 1px solid var(--calendar-line);
+}
+
+.calendar-toolbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.calendar-navigation {
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--calendar-line);
+    border-radius: 7px;
+    overflow: hidden;
+}
+
+.calendar-nav-button {
+    width: 36px;
+    height: 34px;
+    border: 0;
+    background: #fff;
+    color: var(--calendar-ink);
+    font-size: 25px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.calendar-nav-button + .calendar-nav-button {
+    border-left: 1px solid var(--calendar-line);
+}
+
+.calendar-nav-button:hover {
+    background: #f5f6f1;
+}
+
+.calendar-today-button {
+    height: 36px;
+    padding: 0 13px;
+    border: 1px solid var(--calendar-line);
+    border-radius: 7px;
+    background: #fff;
+    color: var(--calendar-ink);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.calendar-today-button:hover {
+    background: #f5f6f1;
+}
+
+.calendar-range-title {
+    margin: 0 0 0 5px;
+    color: var(--calendar-ink);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.calendar-view-switch {
+    display: flex;
+    padding: 3px;
+    border: 1px solid var(--calendar-line);
+    border-radius: 8px;
+    background: #f7f8f3;
+}
+
+.calendar-view-switch button {
+    padding: 7px 14px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--calendar-muted);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.calendar-view-switch button.active {
+    background: var(--calendar-ink);
+    color: #fff;
+}
+
+/* Grid */
+
+.calendar-scroll {
+    overflow-x: auto;
+}
+
+.calendar-grid {
+    min-width: 760px;
+}
+
+.calendar-grid.week-mode {
+    min-width: 950px;
+}
+
+.calendar-header,
+.calendar-body {
+    display: grid;
+    grid-template-columns: 62px repeat(var(--calendar-days), minmax(0, 1fr));
+}
+
+.calendar-header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #fff;
+    border-bottom: 1px solid var(--calendar-line);
+}
+
+.calendar-time-heading {
+    border-right: 1px solid var(--calendar-line);
+}
+
+.calendar-day-heading {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-height: 66px;
+    border-right: 1px solid var(--calendar-line);
+    color: var(--calendar-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.calendar-day-heading strong {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    color: var(--calendar-ink);
+    font-size: 14px;
+}
+
+.calendar-day-heading.is-today strong {
+    background: var(--calendar-ink);
+    color: var(--calendar-lime);
+}
+
+.calendar-body {
+    align-items: stretch;
+}
+
+.calendar-time-column {
+    border-right: 1px solid var(--calendar-line);
+}
+
+.calendar-time-label {
+    height: var(--calendar-slot-height);
+    padding: 0 8px;
+    transform: translateY(-8px);
+    color: var(--calendar-muted);
+    font-size: 10px;
+    font-weight: 600;
+    text-align: right;
+}
+
+.calendar-day-column {
+    position: relative;
+    min-width: 0;
+    height: var(--calendar-height);
+    border-right: 1px solid var(--calendar-line);
+}
+
+
+.calendar-slots {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-rows: repeat(
+        var(--calendar-total-slots),
+        var(--calendar-slot-height)
+    );
+}
+
+.calendar-slot {
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    border: 0;
+    border-bottom: 1px dashed #eff0eb;
+    background: transparent;
+    cursor: pointer;
+}
+
+.calendar-slot:nth-child(odd) {
+    border-bottom: 1px solid var(--calendar-line);
+}
+
+.calendar-slot:hover {
+    background: rgba(200, 241, 105, 0.16);
+}
+
+/* Appointment blocks */
+
+.calendar-appointments {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+}
+
+.calendar-appointment {
+    position: absolute;
+    left: 3px;
+    right: 3px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 3px;
+    min-height: 24px;
+    padding: 6px 7px;
+    overflow: hidden;
+    border: 0;
+    border-left: 3px solid;
+    border-radius: 5px;
+    text-align: left;
+    cursor: pointer;
+    pointer-events: auto;
+    transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+.calendar-appointment:hover {
+    z-index: 4;
+    filter: brightness(0.97);
+    transform: translateY(-1px);
+}
+
+.calendar-appointment strong {
+    max-width: 100%;
+    overflow: hidden;
+    color: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.calendar-appointment span {
+    color: inherit;
+    font-size: 10px;
+    opacity: 0.85;
+    white-space: nowrap;
+}
+
+.calendar-appointment small {
+    font-size: 9px;
+    font-weight: 700;
+    opacity: 0.8;
+}
+
+.calendar-appointment.pending {
+    border-left-color: #d5a23d;
+    background: #fff4d9;
+    color: #76551a;
+}
+
+.calendar-appointment.confirmed {
+    border-left-color: #6b9c49;
+    background: #eaf4df;
+    color: #385b27;
+}
+
+.calendar-appointment.cancelled {
+    border-left-color: #c66b68;
+    background: #f9e7e5;
+    color: #853f3c;
+}
+
+.calendar-appointment.completed {
+    border-left-color: #81909a;
+    background: #e9eef0;
+    color: #46545c;
+}
+
+/* Legend */
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 14px 20px;
+    border-top: 1px solid var(--calendar-line);
+}
+
+.calendar-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--calendar-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.calendar-legend i {
+    width: 8px;
+    height: 8px;
+    border-radius: 3px;
+}
+
+.calendar-legend i.pending {
+    background: #d5a23d;
+}
+
+.calendar-legend i.confirmed {
+    background: #6b9c49;
+}
+
+.calendar-legend i.cancelled {
+    background: #c66b68;
+}
+
+.calendar-legend i.completed {
+    background: #81909a;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+    .calendar-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .calendar-toolbar-left {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    .calendar-range-title {
+        width: 100%;
+        margin: 5px 0 0;
+        font-size: 14px;
+    }
+
+    .calendar-view-switch {
+        align-self: flex-end;
+    }
+
+    .calendar-grid.week-mode {
+        min-width: 900px;
+    }
+}

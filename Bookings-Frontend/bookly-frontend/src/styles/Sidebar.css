@@ -1,0 +1,576 @@
+
+/* =========================================================
+   BOOKLY — MINIMAL EDITORIAL SIDEBAR
+   Design 2 layout + Design 3 styling
+========================================================= */
+
+.bookly-sidebar {
+    --sidebar-bg: #20291f;
+    --sidebar-lime: #c8f169;
+    --sidebar-text: #f4f5ef;
+    --sidebar-muted: #929b8e;
+    --sidebar-border: rgba(255, 255, 255, 0.09);
+
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+    align-self: flex-start;
+
+    width: 255px;
+    min-width: 255px;
+    height: 100vh;
+    padding: 20px 15px 13px;
+
+    color: var(--sidebar-text);
+    background: var(--sidebar-bg);
+
+    overflow: hidden;
+    transition: width 0.28s ease, min-width 0.28s ease;
+    z-index: 100;
+}
+
+/* COLLAPSED WIDTH */
+
+.bookly-sidebar.sidebar-collapsed {
+    width: 72px;
+    min-width: 72px;
+    padding-left: 11px;
+    padding-right: 11px;
+}
+
+/* =========================================================
+   BRAND AND TOGGLE
+========================================================= */
+
+.sidebar-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 38px;
+    margin-bottom: 27px;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+}
+
+.sidebar-brand-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+
+    color: var(--sidebar-bg);
+    background: var(--sidebar-lime);
+    border-radius: 9px;
+    font-size: 16px;
+}
+
+.sidebar-brand-name {
+    color: #fff;
+    font-size: 21px;
+    font-weight: 750;
+    letter-spacing: -1.2px;
+}
+
+.sidebar-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+
+    color: var(--sidebar-muted);
+    background: transparent;
+    border: 1px solid var(--sidebar-border);
+    border-radius: 7px;
+
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sidebar-toggle:hover {
+    color: var(--sidebar-lime);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(200, 241, 105, 0.3);
+}
+
+/* =========================================================
+   SECTION LABELS
+========================================================= */
+
+.sidebar-section-label {
+    display: block;
+    margin: 0 0 9px 7px;
+
+    color: var(--sidebar-muted);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   BUSINESS SELECTOR
+========================================================= */
+
+.sidebar-business-section {
+    margin-bottom: 24px;
+}
+
+.sidebar-business-card {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 8px;
+
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--sidebar-border);
+    border-radius: 8px;
+
+    transition: background 0.2s ease;
+}
+
+.sidebar-business-card:hover {
+    background: rgba(255, 255, 255, 0.065);
+}
+
+.sidebar-business-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 29px;
+    height: 29px;
+    flex-shrink: 0;
+
+    color: var(--sidebar-lime);
+    background: rgba(200, 241, 105, 0.11);
+    border-radius: 7px;
+    font-size: 13px;
+}
+
+.sidebar-business-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.sidebar-business-caption {
+    display: none;
+}
+
+.sidebar-business-content select {
+    width: 100%;
+    padding: 0 13px 0 0;
+
+    color: #fff;
+    background: transparent;
+    border: none;
+    outline: none;
+
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    text-overflow: ellipsis;
+}
+
+.sidebar-business-content select option {
+    color: #20251f;
+    background: #fff;
+}
+
+.sidebar-switch-business {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    width: fit-content;
+    margin-top: 4px;
+    padding: 0;
+
+    color: var(--sidebar-lime);
+    background: transparent;
+    border: none;
+
+    font-size: 9px;
+    font-weight: 550;
+    cursor: pointer;
+}
+
+.sidebar-switch-business:hover {
+    color: #e0ffad;
+}
+
+/* =========================================================
+   NAVIGATION
+========================================================= */
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 21px;
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+}
+
+.sidebar-navigation::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar-nav-group {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sidebar-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    min-height: 38px;
+    padding: 0 10px;
+
+    color: #aab1a5;
+    text-decoration: none;
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+
+    transition: color 0.2s ease, background 0.2s ease;
+}
+
+.sidebar-link:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.sidebar-link.active {
+    color: var(--sidebar-lime);
+    background: rgba(200, 241, 105, 0.105);
+    font-weight: 650;
+}
+
+.sidebar-link.active::before {
+    position: absolute;
+    left: 0;
+    top: 9px;
+    bottom: 9px;
+
+    width: 3px;
+    content: '';
+    background: var(--sidebar-lime);
+    border-radius: 0 4px 4px 0;
+}
+
+.sidebar-link-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 18px;
+    flex-shrink: 0;
+
+    font-size: 14px;
+}
+
+.sidebar-link-label {
+    flex: 1;
+}
+
+.sidebar-link-arrow {
+    opacity: 0;
+    color: var(--sidebar-lime);
+    font-size: 10px;
+    transition: opacity 0.2s ease;
+}
+
+.sidebar-link:hover .sidebar-link-arrow,
+.sidebar-link.active .sidebar-link-arrow {
+    opacity: 0.75;
+}
+
+/* =========================================================
+   MINIMAL FOOTER
+========================================================= */
+
+.sidebar-footer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex-shrink: 0;
+
+    margin-top: auto;
+    padding-top: 11px;
+
+    border-top: 1px solid var(--sidebar-border);
+}
+
+/* Hide the promotional footer card */
+.sidebar-footer-card {
+    display: none;
+}
+
+.sidebar-logout {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    width: 100%;
+    min-height: 36px;
+    padding: 0 10px;
+
+    color: #aab1a5;
+    background: transparent;
+    border: none;
+    border-radius: 7px;
+
+    font-size: 11px;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+.sidebar-logout:hover {
+    color: #ffaaa0;
+    background: rgba(255, 255, 255, 0.055);
+}
+
+.sidebar-bottom-label {
+    padding: 6px 0 1px;
+
+    color: #737d70;
+    font-size: 7px;
+    font-weight: 650;
+    letter-spacing: 1px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* =========================================================
+   COLLAPSED NAVIGATION RAIL
+========================================================= */
+
+.sidebar-collapsed .sidebar-top {
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.sidebar-collapsed .sidebar-brand {
+    justify-content: center;
+}
+
+.sidebar-collapsed .sidebar-brand-name,
+.sidebar-collapsed .sidebar-section-label,
+.sidebar-collapsed .sidebar-business-content,
+.sidebar-collapsed .sidebar-link-label,
+.sidebar-collapsed .sidebar-link-arrow,
+.sidebar-collapsed .sidebar-bottom-label {
+    display: none;
+}
+
+.sidebar-collapsed .sidebar-toggle {
+    align-self: center;
+}
+
+.sidebar-collapsed .sidebar-business-section {
+    margin-bottom: 20px;
+}
+
+.sidebar-collapsed .sidebar-business-card {
+    justify-content: center;
+    padding: 7px 0;
+    border-color: transparent;
+    background: transparent;
+}
+
+.sidebar-collapsed .sidebar-navigation {
+    gap: 19px;
+}
+
+.sidebar-collapsed .sidebar-nav-group {
+    align-items: center;
+}
+
+.sidebar-collapsed .sidebar-link,
+.sidebar-collapsed .sidebar-logout {
+    justify-content: center;
+    gap: 0;
+
+    width: 44px;
+    min-height: 40px;
+    padding: 0;
+}
+
+.sidebar-collapsed .sidebar-link-icon {
+    font-size: 16px;
+}
+
+.sidebar-collapsed .sidebar-footer {
+    align-items: center;
+}
+
+.sidebar-collapsed .sidebar-link.active::before {
+    left: -11px;
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+    .bookly-sidebar,
+    .bookly-sidebar.sidebar-collapsed,
+    .bookly-sidebar.sidebar-expanded {
+        position: relative;
+        top: auto;
+
+        width: 100%;
+        min-width: 100%;
+        height: auto;
+        min-height: 62px;
+
+        padding: 11px 15px;
+
+        overflow: visible;
+        transition: none;
+    }
+
+    .sidebar-top {
+        min-height: 38px;
+        margin: 0;
+    }
+
+    .sidebar-brand-name {
+        display: inline;
+    }
+
+    .sidebar-toggle {
+        margin-left: auto;
+    }
+
+    .sidebar-collapsed .sidebar-top {
+        flex-direction: row;
+        justify-content: space-between;
+        gap: 0;
+        margin: 0;
+    }
+
+    .sidebar-collapsed .sidebar-brand {
+        justify-content: flex-start;
+    }
+
+    .sidebar-collapsed .sidebar-toggle {
+        align-self: auto;
+    }
+
+    /* Navigation hidden until expanded */
+
+    .sidebar-navigation,
+    .sidebar-collapsed .sidebar-navigation {
+        display: none;
+    }
+
+    .sidebar-expanded .sidebar-navigation {
+        display: flex;
+        gap: 18px;
+        margin-top: 18px;
+        padding-bottom: 4px;
+    }
+
+    .sidebar-expanded .sidebar-nav-group {
+        align-items: stretch;
+    }
+
+    .sidebar-expanded .sidebar-section-label {
+        display: block;
+    }
+
+    .sidebar-expanded .sidebar-link {
+        justify-content: flex-start;
+        width: 100%;
+        padding: 0 10px;
+    }
+
+    .sidebar-expanded .sidebar-link-label {
+        display: block;
+    }
+
+    .sidebar-expanded .sidebar-link-arrow {
+        display: block;
+    }
+
+    /* Business selector */
+
+    .sidebar-business-section,
+    .sidebar-collapsed .sidebar-business-section {
+        display: none;
+    }
+
+    .sidebar-expanded .sidebar-business-section {
+        display: block;
+        margin-top: 18px;
+        margin-bottom: 0;
+    }
+
+    .sidebar-expanded .sidebar-business-card {
+        justify-content: flex-start;
+        padding: 9px;
+        background: rgba(255, 255, 255, 0.035);
+        border: 1px solid var(--sidebar-border);
+    }
+
+    .sidebar-expanded .sidebar-business-content {
+        display: flex;
+    }
+
+    /* Footer */
+
+    .sidebar-footer,
+    .sidebar-collapsed .sidebar-footer {
+        display: none;
+    }
+
+    .sidebar-expanded .sidebar-footer {
+        display: flex;
+        align-items: stretch;
+
+        margin-top: 12px;
+        padding-top: 10px;
+    }
+
+    .sidebar-expanded .sidebar-logout {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .sidebar-expanded .sidebar-bottom-label {
+        display: block;
+    }
+}
