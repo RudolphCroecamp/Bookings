@@ -151,4 +151,4 @@ C:\Coding Projects\Bookings\Bookings\bin\Debug\net10.0\Google.GenAI.dll
 C:\Coding Projects\Bookings\Bookings\bin\Debug\net10.0\Microsoft.Extensions.AI.Abstractions.dll
 C:\Coding Projects\Bookings\Bookings\bin\Debug\net10.0\System.Management.dll
 C:\Coding Projects\Bookings\Bookings\bin\Debug\net10.0\runtimes\win\lib\net7.0\System.Management.dll
-C:\Coding Projects\Bookings\Bookings\obj\Debug\net10.0\staticwebassets.upToDateCheck.txt
+C:\Coding Projects\Bookings\Bookings\obj\Debug\net10.0\Bookings.sourcelink.json

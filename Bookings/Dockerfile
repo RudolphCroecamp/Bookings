@@ -4,14 +4,12 @@ FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 
 WORKDIR /src
 
-# Copy project file and restore dependencies
 COPY ["Bookings.csproj", "./"]
+
 RUN dotnet restore "Bookings.csproj"
 
-# Copy remaining source code
 COPY . .
 
-# Publish application
 RUN dotnet publish "Bookings.csproj" \
     -c Release \
     -o /app/publish \
@@ -22,10 +20,9 @@ FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS final
 
 WORKDIR /app
 
-# Listen on the container's HTTP port
-ENV ASPNETCORE_HTTP_PORTS=8080
+ENV ASPNETCORE_HTTP_PORTS=10000
 
-EXPOSE 8080
+EXPOSE 10000
 
 COPY --from=build /app/publish .
 
